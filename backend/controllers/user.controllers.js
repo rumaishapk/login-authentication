@@ -73,7 +73,6 @@ const login = async (req, res) => {
   try {
     const { password, username } = req.body;
     const user = await User.findOne({ username });
-    console.log("test", user);
 
     if (!user) {
       return res.status(404).json({ message: "User not found" });
@@ -89,7 +88,6 @@ const login = async (req, res) => {
 
 const middleWare = (req, res, next) => {
   const token = req.headers.authorization;
-  console.log(token);
 
   try {
     if (!token) {

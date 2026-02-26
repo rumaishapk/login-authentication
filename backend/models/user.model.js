@@ -3,11 +3,13 @@ const userSchema = new mongoose.Schema({
   username: {
     type: String,
     required: [true, "please enter your username"],
+    unique: true,
   },
 
   email: {
     type: String,
     required: true,
+    unique: true,
   },
 
   password: {
